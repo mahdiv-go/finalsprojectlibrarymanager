@@ -23,6 +23,20 @@
 
 ![Screenshot](docs/screenshot.png)
 
+## Feature Screenshots
+
+Borrowing an item prompts for the borrower's name.
+
+![Borrower name prompt](docs/borrow-prompt.png)
+
+Searching by title filters the table to matching items.
+
+![Search results](docs/search-results.png)
+
+Trying to delete without selecting a row displays a validation message.
+
+![Selection required message](docs/selection-error.png)
+
 ## UML Class Diagram
 
 ![UML class diagram](docs/uml.png)
