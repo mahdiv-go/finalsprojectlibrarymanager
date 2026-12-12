@@ -1,4 +1,5 @@
 out/
 .idea/workspace.xml
 .idea/shelf/
+.idea/vcs.xml
 *.class
