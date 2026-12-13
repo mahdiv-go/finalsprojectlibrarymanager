@@ -22,6 +22,10 @@
 
 ## Screenshots
 
+Main application window with the sample library items.
+
+![Main application window](docs/main-window.png)
+
 Borrowing an item prompts for the borrower's name.
 
 ![Borrower name prompt](docs/borrow-prompt.png)
