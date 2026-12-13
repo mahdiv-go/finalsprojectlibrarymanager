@@ -11,14 +11,14 @@
 - Search by title or author
 - Borrow and return items
 - Double-click a row to see its details
-- Save and load from the File menu (`library.txt`)
+- Save and load from the File menu (library.txt)
 - Input validation with error messages
 
 ## How to Run
 
 1. Open the project in IntelliJ IDEA with JDK 17 or newer.
-2. Make sure `src` is marked as Sources Root.
-3. Run `com.library.Main`.
+2. Make sure src is marked as Sources Root.
+3. Run com.library.Main.
 
 ## Screenshots
 
@@ -50,7 +50,7 @@ Trying to delete without selecting a row displays a validation message.
 
 Creating the Personal Library Manager was a good learning experience for me because I was able to apply what I learned in Java, especially Object-Oriented Programming. At first, I thought the project would mainly involve creating a working program, but I realized that there were many things to consider, such as organizing the code, designing the interface, and making sure every feature works properly.
 
-One thing I learned from this project was how to use different classes and connect them to each other. We used an abstract class called `LibraryItem`, which serves as the parent class of Book and Magazine. We also used an ArrayList to store and manage the library items. I also learned how to create a graphical user interface using Java Swing. In our application, users can add books, update or delete existing items, search for titles or authors, and borrow and return items. It also displays the total number of items, available items, and borrowed items.
+One thing I learned from this project was how to use different classes and connect them to each other. We used an abstract class called LibraryItem, which serves as the parent class of Book and Magazine. We also used an ArrayList to store and manage the library items. I also learned how to create a graphical user interface using Java Swing. In our application, users can add books, update or delete existing items, search for titles or authors, and borrow and return items. It also displays the total number of items, available items, and borrowed items.
 
 One of the challenges I experienced was managing the project and making sure everything was properly connected. I also encountered a problem when uploading our project to GitHub. At first, the repository appeared empty even though I already had the project on my computer. I initially did not understand why it was happening, but I learned that saving and committing changes locally does not automatically upload them to GitHub. I had to push my local commits to the remote repository so the files would appear online. This experience taught me to pay more attention to how Git and GitHub work, especially when working with project files and version control.
 
