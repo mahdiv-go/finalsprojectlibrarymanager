@@ -20,19 +20,19 @@
 2. Make sure `src` is marked as Sources Root.
 3. Run `com.library.Main`.
 
-## Screenshot
-
-![Screenshot](docs/screenshot.png)
-
-## Feature Screenshots
+## Screenshots
 
 Borrowing an item prompts for the borrower's name.
 
 ![Borrower name prompt](docs/borrow-prompt.png)
 
-Searching by title filters the table to matching items.
+Confirming before deleting a selected item.
 
-![Search results](docs/search-results.png)
+![Delete confirmation](docs/delete-confirmation.png)
+
+An error appears when trying to return an item that is not borrowed.
+
+![Return error](docs/return-error.png)
 
 Trying to delete without selecting a row displays a validation message.
 
