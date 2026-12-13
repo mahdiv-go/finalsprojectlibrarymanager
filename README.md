@@ -6,6 +6,7 @@
 ## Features
 
 - View books and magazines in a sortable table
+- See total, available, and borrowed item counts in the dashboard
 - Add books; edit and delete any item
 - Search by title or author
 - Borrow and return items

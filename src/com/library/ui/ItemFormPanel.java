@@ -19,15 +19,30 @@ public class ItemFormPanel extends JPanel {
     private final JComboBox<String> genreBox = new JComboBox<>(GENRES);
 
     public ItemFormPanel() {
-        super(new GridLayout(4, 2, 8, 4));
-        add(new JLabel("Title:"));
-        add(titleField);
-        add(new JLabel("Author:"));
-        add(authorField);
-        add(new JLabel("Year:"));
-        add(yearField);
-        add(new JLabel("Genre:"));
+        super(new GridLayout(2, 4, 12, 4));
+        setBackground(Theme.CARD);
+        addLabel("Title");
+        addLabel("Author");
+        addLabel("Year");
+        addLabel("Genre");
+        addInput(titleField);
+        addInput(authorField);
+        addInput(yearField);
+        Theme.styleInput(genreBox);
         add(genreBox);
+    }
+
+    private void addLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(Theme.BOLD_FONT);
+        label.setForeground(Theme.MUTED);
+        add(label);
+    }
+
+    private void addInput(JTextField field) {
+        Theme.styleInput(field);
+        field.setBorder(Theme.fieldBorder());
+        add(field);
     }
 
     public String getTitleText() {

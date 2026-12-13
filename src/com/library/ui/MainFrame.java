@@ -4,7 +4,10 @@ import com.library.model.Book;
 import com.library.model.LibraryItem;
 import com.library.service.Library;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GridLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -48,6 +51,7 @@ public class MainFrame extends JFrame {
         }
     };
     private final JTable table = new JTable(tableModel);
+    private final JLabel summaryLabel = new JLabel();
 
     public MainFrame() {
         super("Personal Library Manager");
@@ -58,15 +62,18 @@ public class MainFrame extends JFrame {
         table.removeColumn(table.getColumnModel().getColumn(ID_COLUMN));
 
         setJMenuBar(createMenuBar());
-        setLayout(new BorderLayout(8, 8));
+        styleTable();
+        getContentPane().setBackground(Theme.BACKGROUND);
+        setLayout(new BorderLayout(0, 12));
         add(createNorthPanel(), BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        add(createTablePanel(), BorderLayout.CENTER);
         add(createButtonPanel(), BorderLayout.SOUTH);
 
         registerTableEvents();
         refreshTable();
 
-        setSize(800, 550);
+        setSize(900, 620);
+        setMinimumSize(new Dimension(760, 500));
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -95,9 +102,58 @@ public class MainFrame extends JFrame {
         return menuBar;
     }
 
+    private void styleTable() {
+        Theme.RowRenderer renderer = new Theme.RowRenderer();
+        table.setDefaultRenderer(String.class, renderer);
+        table.setDefaultRenderer(Integer.class, renderer);
+        table.setRowHeight(34);
+        table.setShowGrid(false);
+        table.setIntercellSpacing(new Dimension(0, 0));
+        table.setSelectionBackground(Theme.SELECTION);
+        table.setSelectionForeground(Theme.TEXT);
+        table.setFillsViewportHeight(true);
+        table.setBackground(Theme.CARD);
+        table.getTableHeader().setFont(Theme.BOLD_FONT);
+        table.getTableHeader().setBackground(Theme.SELECTION);
+        table.getTableHeader().setForeground(Theme.PRIMARY);
+        table.getTableHeader().setPreferredSize(new Dimension(0, 34));
+    }
+
+    private JPanel createHeaderPanel() {
+        JLabel titleLabel = new JLabel("Personal Library Manager");
+        titleLabel.setFont(Theme.TITLE_FONT);
+        titleLabel.setForeground(Color.WHITE);
+        summaryLabel.setFont(Theme.PLAIN_FONT);
+        summaryLabel.setForeground(Color.WHITE);
+
+        JPanel headerPanel = Theme.gradientPanel();
+        headerPanel.setLayout(new GridLayout(2, 1, 0, 2));
+        headerPanel.setBorder(BorderFactory.createEmptyBorder(14, 20, 14, 20));
+        headerPanel.add(titleLabel);
+        headerPanel.add(summaryLabel);
+        return headerPanel;
+    }
+
+    private JPanel createTablePanel() {
+        JScrollPane scrollPane = new JScrollPane(table);
+        scrollPane.setBorder(BorderFactory.createLineBorder(Theme.LINE));
+
+        JPanel tablePanel = new JPanel(new BorderLayout());
+        tablePanel.setOpaque(false);
+        tablePanel.setBorder(BorderFactory.createEmptyBorder(0, 16, 0, 16));
+        tablePanel.add(scrollPane, BorderLayout.CENTER);
+        return tablePanel;
+    }
+
     private JPanel createNorthPanel() {
-        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        searchPanel.add(new JLabel("Search title or author:"));
+        JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        searchPanel.setOpaque(false);
+        JLabel searchLabel = new JLabel("Search title or author:  ");
+        searchLabel.setFont(Theme.BOLD_FONT);
+        searchLabel.setForeground(Theme.TEXT);
+        Theme.styleInput(searchField);
+        searchField.setBorder(Theme.fieldBorder());
+        searchPanel.add(searchLabel);
         searchPanel.add(searchField);
         searchField.getDocument().addDocumentListener(new DocumentListener() {
             @Override
@@ -116,20 +172,31 @@ public class MainFrame extends JFrame {
             }
         });
 
-        JPanel northPanel = new JPanel(new BorderLayout());
-        northPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 8));
-        northPanel.add(formPanel, BorderLayout.CENTER);
-        northPanel.add(searchPanel, BorderLayout.SOUTH);
+        JPanel formCard = new JPanel(new BorderLayout());
+        formCard.setBackground(Theme.CARD);
+        formCard.setBorder(Theme.cardBorder());
+        formCard.add(formPanel, BorderLayout.CENTER);
+
+        JPanel controlPanel = new JPanel(new BorderLayout(0, 12));
+        controlPanel.setOpaque(false);
+        controlPanel.setBorder(BorderFactory.createEmptyBorder(0, 16, 0, 16));
+        controlPanel.add(formCard, BorderLayout.CENTER);
+        controlPanel.add(searchPanel, BorderLayout.SOUTH);
+
+        JPanel northPanel = new JPanel(new BorderLayout(0, 12));
+        northPanel.setOpaque(false);
+        northPanel.add(createHeaderPanel(), BorderLayout.NORTH);
+        northPanel.add(controlPanel, BorderLayout.CENTER);
         return northPanel;
     }
 
     private JPanel createButtonPanel() {
-        JButton addButton = new JButton("Add Book");
-        JButton updateButton = new JButton("Update");
-        JButton deleteButton = new JButton("Delete");
-        JButton borrowButton = new JButton("Borrow");
-        JButton returnButton = new JButton("Return");
-        JButton clearButton = new JButton("Clear");
+        JButton addButton = Theme.button("Add Book", Theme.PRIMARY);
+        JButton updateButton = Theme.button("Update", Theme.ACCENT.darker());
+        JButton deleteButton = Theme.button("Delete", Theme.DANGER);
+        JButton borrowButton = Theme.button("Borrow", Theme.WARNING);
+        JButton returnButton = Theme.button("Return", Theme.SUCCESS);
+        JButton clearButton = Theme.button("Clear", Theme.MUTED);
 
         addButton.addActionListener(event -> addBook());
         updateButton.addActionListener(event -> updateSelected());
@@ -142,7 +209,9 @@ public class MainFrame extends JFrame {
             refreshTable();
         });
 
-        JPanel buttonPanel = new JPanel(new FlowLayout());
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 4));
+        buttonPanel.setOpaque(false);
+        buttonPanel.setBorder(BorderFactory.createEmptyBorder(0, 0, 8, 0));
         buttonPanel.add(addButton);
         buttonPanel.add(updateButton);
         buttonPanel.add(deleteButton);
@@ -189,6 +258,15 @@ public class MainFrame extends JFrame {
         if (hadSelection) {
             formPanel.clear();
         }
+        updateSummary();
+    }
+
+    private void updateSummary() {
+        List<LibraryItem> allItems = library.getAll();
+        long borrowedCount = allItems.stream().filter(LibraryItem::isBorrowed).count();
+        summaryLabel.setText("Total: " + allItems.size()
+                + "    Available: " + (allItems.size() - borrowedCount)
+                + "    Borrowed: " + borrowedCount);
     }
 
     private LibraryItem itemAtViewRow(int viewRow) {
